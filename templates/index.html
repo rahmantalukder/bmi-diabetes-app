@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2 style="margin:0 0 8px 0">Predict Diabetes Risk</h2>
+      <p style="margin:0 0 14px 0;color:var(--muted)">Enter patient details below and click Predict.</p>
+
+      <form action="{{ url_for('predict') }}" method="post" id="predict">
+        <div class="form-row">
+          <div class="field">
+            <label>Age</label>
+            <input type="number" name="age" value="45" min="0">
+          </div>
+          <div class="field">
+            <label>BMI</label>
+            <input type="number" step="0.1" name="bmi" value="27.5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Glucose</label>
+            <input type="number" name="glucose" value="110">
+          </div>
+          <div class="field">
+            <label>Blood Pressure</label>
+            <input type="number" name="blood_pressure" value="80">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Insulin</label>
+            <input type="number" name="insulin" value="85">
+          </div>
+          <div class="field">
+            <label>Diabetes pedigree</label>
+            <input type="number" step="0.01" name="diabetes_pedigree" value="0.45">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Family history</label>
+            <select name="family_history">
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Physical activity</label>
+            <select name="physical_activity">
+              <option>low</option>
+              <option selected>moderate</option>
+              <option>high</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Predict</button>
+          <a class="btn btn-ghost" href="{{ url_for('visualize') }}"><i class="fa-solid fa-chart-pie"></i> See charts</a>
+        </div>
+      </form>
+    </div>
+
+    <div style="margin-top:18px;" class="card">
+      <h3>Model result</h3>
+      {% if prediction is defined %}
+        {% if prediction == 1 %}
+          <div class="result warn"><strong>High risk of diabetes</strong>
+            {% if proba is defined and proba is not none %}<div style="font-size:13px;margin-top:6px">Estimated probability: {{ (proba*100)| round(2) }}%</div>{% endif %}
+          </div>
+        {% else %}
+          <div class="result"><strong>Low risk of diabetes</strong>
+            {% if proba is defined and proba is not none %}<div style="font-size:13px;margin-top:6px">Estimated probability: {{ (proba*100)|round(2) }}%</div>{% endif %}
+          </div>
+        {% endif %}
+      {% else %}
+        <p style="color:var(--muted)"> <em>Predict</em>.</p>
+      {% endif %}
+      <header>
+    <h1>Artificial Intelligence (AI)</h1>
+    <p>Machines leveled up with human-like brainpower 🤖🧠</p>
+  </header>
+
+  <section class="card">
+    <h2>What is AI?</h2>
+    <p>
+      AI is the simulation of human intelligence in machines that are programmed 
+      to learn, reason, solve problems, understand language, and make decisions.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Key Capabilities</h2>
+    <ul>
+      <li><b>Learning:</b> Machines improve through experience (machine learning).</li>
+      <li><b>Reasoning:</b> Making decisions based on data/rules.</li>
+      <li><b>Problem Solving:</b> Tackling complex tasks.</li>
+      <li><b>Perception:</b> Understanding the world via images, sound, text.</li>
+      <li><b>Language Understanding:</b> Interpreting and generating human language.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Types of AI</h2>
+    <ul>
+      <li><b>Narrow AI (Weak AI):</b> Built for specific tasks.</li>
+      <li><b>General AI (Strong AI):</b> Hypothetical; works like a human brain.</li>
+      <li><b>Superintelligent AI:</b> Hypothetical; smarter than humans.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Real-Life Examples</h2>
+    <ul>
+      <li>Chatbots & Assistants (ChatGPT, Siri)</li>
+      <li>Image/Speech Recognition (Google Photos)</li>
+      <li>Recommendation Systems (YouTube, Netflix)</li>
+      <li>Self-Driving Cars (Tesla, Waymo)</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Made with 💙 & curiosity</p>
+  </footer>
+
+    </div>
+  </div>
+
+  <aside>
+    <div class="side-list">
+      <div class="card stat">
+        <div class="left"><div class="badge"><i class="fa-solid fa-user-doctor"></i></div>
+          <div>
+            <div style="font-weight:700">Model</div>
+            <div style="font-size:13px;color:var(--muted)">Logistic Regression(Highest)</div>
+          </div>
+        </div>
+        <div style="text-align:right"><small style="color:var(--muted)">Accuracy</small><div style="font-weight:700">71.25%</div></div>
+      </div>
+
+      <div class="card img-wrap">
+        <h4 style="margin:0 0 10px 0">Correlation</h4>
+        <img src="{{ url_for('static', filename='imgs/corr_heatmap.png') }}" alt="Corr">
+      </div>
+
+      <div class="card">
+        <h4 style="margin:0 0 10px 0">Model comparison</h4>
+        <img src="{{ url_for('static', filename='imgs/model_accuracy.png') }}" alt="Models" style="width:100%">
+      </div>
+    </div>
+    
+  </aside>
+  
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diabetes BMI Risk Analysis</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous">
+
+  <!-- App styles -->
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">DB</div>
+        <div class="title">
+          <h1>Diabetes BMI Risk</h1>
+          <p>Quick risk prediction • Visual analysis</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}"><i class="fa-solid fa-home"></i> Home</a>
+        <a href="{{ url_for('visualize') }}"><i class="fa-solid fa-chart-line"></i> Visualizations</a>
+
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('dataset') }}">Dataset</a>
+        <a href="{{ url_for('model_page') }}">Models</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a class="primary" href="{{ url_for('index') }}#predict"><i class="fa-solid fa-heart-pulse"></i> Predict</a>
+      </nav>
+    </header>
+
+    <main style="margin-top:18px;">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      &copy; {{ current_year if current_year is defined else '2025' }} • Diabetes BMI Risk Analysis • Built with Flask
+    </footer>
+  </div>
+</body>
+</html>

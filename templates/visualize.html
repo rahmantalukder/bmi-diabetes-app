@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="visual-container">
+
+    <h2 class="page-title">📊 Data Visualizations</h2>
+
+    <div class="viz-card">
+        <h3>Numeric Correlations</h3>
+        <img src="{{ url_for('static', filename='imgs/corr_heatmap.png') }}" class="viz-img">
+    </div>
+
+    <div class="viz-card">
+        <h3>BMI vs Glucose (Colored by Outcome)</h3>
+        <img src="{{ url_for('static', filename='imgs/bmi_glucose_scatter.png') }}" class="viz-img">
+    </div>
+
+    <div class="viz-card">
+        <h3>Model Accuracy Comparison</h3>
+        <img src="{{ url_for('static', filename='imgs/model_accuracy.png') }}" class="viz-img">
+    </div>
+
+</div>
+
+{% endblock %}
